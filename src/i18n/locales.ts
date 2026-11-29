@@ -1,14 +1,4 @@
-export const LOCALES = ['fr', 'en'] as const
+/** The site is in English only; the locale is kept as a type so content stays keyed by language. */
+export const LOCALE = 'en'
 
-export type Locale = (typeof LOCALES)[number]
-
-export const DEFAULT_LOCALE: Locale = 'fr'
-
-export function isLocale(value: unknown): value is Locale {
-  return typeof value === 'string' && (LOCALES as readonly string[]).includes(value)
-}
-
-export function localeFromPath(path: string): Locale {
-  const first = path.split('/')[1]
-  return isLocale(first) ? first : DEFAULT_LOCALE
-}
+export type Locale = typeof LOCALE

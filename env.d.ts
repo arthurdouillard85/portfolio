@@ -7,7 +7,6 @@ interface ImportMetaEnv {
 
 declare module 'vue-router' {
   interface RouteMeta {
-    locale?: import('./src/i18n/locales').Locale
     page?: import('./src/router/pages').PageKey
   }
 }

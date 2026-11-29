@@ -2,7 +2,7 @@
 
 Portfolio freelance d'Arthur Douillard, développeur Java / Spring Boot & Vue.
 
-Vue 3, Vite, TypeScript strict, Vue Router, vue-i18n (FR par défaut, EN), Tailwind CSS v4,
+Vue 3, Vite, TypeScript strict, Vue Router, vue-i18n (site en anglais uniquement, URL sans préfixe de langue), Tailwind CSS v4,
 pré-rendu statique avec vite-ssg. Pas de backend.
 
 ## Démarrer
@@ -13,8 +13,8 @@ Prérequis : Node.js 20.19 ou plus récent.
 npm install
 npm run dev          # serveur de développement
 npm run build        # pré-rendu statique dans dist/ (+ sitemap.xml)
-npm run serve        # sert dist/ comme Vercel (cleanUrls, / -> /fr, 404)
-npm run test:routes  # vérifie les 16 pages FR/EN générées (balises SEO, liens internes)
+npm run serve        # sert dist/ comme Vercel (cleanUrls, 404)
+npm run test:routes  # vérifie les 8 pages générées (balises SEO, liens internes)
 npm run lint         # ESLint
 npm run type-check   # vue-tsc
 npm run format       # Prettier
@@ -26,9 +26,9 @@ npm run format       # Prettier
 src/
   config.ts            CONTACT_EMAIL, SHOW_RATE, tarif, liens, mentions légales
   styles/main.css      tokens du design system Portfolio traduits en @theme Tailwind
-  i18n/                textes d'interface FR et EN (en.ts est typé sur fr.ts)
+  i18n/                textes d'interface en anglais (en.ts)
   content/             contenu structuré : études de cas, services, à propos
-  router/pages.ts      slugs FR/EN de chaque page (routes, sélecteur de langue, sitemap)
+  router/pages.ts      slug de chaque page (routes, sitemap)
   components/ui/       BaseButton, ArrowLink, BaseBadge, InfoPanel, ImagePlaceholder…
   pages/               une vue par page
   seo/                 JSON-LD (Person + ProfessionalService) et sitemap
@@ -53,7 +53,7 @@ build (voir `.env.example`) :
 
 1. Pousser le dépôt sur GitHub ou GitLab.
 2. Sur <https://vercel.com/new>, importer le dépôt. Vercel lit `vercel.json` : commande
-   `npm run build`, dossier `dist`, `cleanUrls`, redirection de `/` vers `/fr`, en-têtes de
+   `npm run build`, dossier `dist`, `cleanUrls`, redirections permanentes des anciennes URL `/fr/…` et `/en/…`, en-têtes de
    cache et de sécurité. `404.html` sert de page d'erreur.
 3. Dans **Settings → Environment Variables**, ajouter `VITE_UMAMI_URL` et
    `VITE_UMAMI_WEBSITE_ID` (environnement Production), puis redéployer.
@@ -76,7 +76,7 @@ build (voir `.env.example`) :
 3. Attendre la propagation DNS (de quelques minutes à 48 h). Vercel émet ensuite
    automatiquement le certificat HTTPS (Let's Encrypt) et le renouvelle seul. HTTP est
    redirigé vers HTTPS.
-4. Vérifier `https://arthurdouillard.eu/fr`, `https://arthurdouillard.eu/sitemap.xml`, puis
+4. Vérifier `https://arthurdouillard.eu/`, `https://arthurdouillard.eu/sitemap.xml`, puis
    déclarer le sitemap dans Google Search Console.
 
 ## Avant la mise en ligne

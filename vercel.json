@@ -8,24 +8,95 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.arthurdouillard.eu" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.arthurdouillard.eu"
+        }
+      ],
       "destination": "https://arthurdouillard.eu/:path*",
       "permanent": true
     },
-    { "source": "/", "destination": "/fr", "permanent": false }
+    {
+      "source": "/fr",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/projets",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/fr/projets/:slug",
+      "destination": "/projects/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/fr/services",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/fr/a-propos",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/fr/contact",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/fr/mentions-legales",
+      "destination": "/legal-notice",
+      "permanent": true
+    },
+    {
+      "source": "/fr/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     }
   ]

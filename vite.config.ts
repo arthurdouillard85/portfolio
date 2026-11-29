@@ -38,9 +38,7 @@ export default defineConfig(({ mode }) => {
       script: 'async',
       formatting: 'minify',
       dirStyle: 'flat',
-      // "/" is a redirect to "/fr" (see vercel.json): no page to pre-render.
-      includedRoutes: (paths: string[]) =>
-        paths.filter((path: string) => path !== '/' && !path.includes(':')),
+      includedRoutes: (paths: string[]) => paths.filter((path: string) => !path.includes(':')),
       onFinished() {
         writeFileSync(resolve(process.cwd(), 'dist/sitemap.xml'), buildSitemap())
       },

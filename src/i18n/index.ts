@@ -1,14 +1,12 @@
 import { createI18n } from 'vue-i18n'
-import en from './en'
-import fr, { type Messages } from './fr'
-import { DEFAULT_LOCALE, type Locale } from './locales'
+import en, { type Messages } from './en'
+import { LOCALE, type Locale } from './locales'
 
-export function setupI18n(locale: Locale = DEFAULT_LOCALE) {
+export function setupI18n() {
   return createI18n<[Messages], Locale, false>({
     legacy: false,
-    locale,
-    fallbackLocale: DEFAULT_LOCALE,
-    messages: { fr, en },
+    locale: LOCALE,
+    messages: { en },
   })
 }
 

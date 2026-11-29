@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
 
-/** Text link followed by an arrow ("Lire l'étude de cas →"). */
+/** Text link followed by an arrow ("Read the case study →"). */
 defineProps<{ to: RouteLocationRaw }>()
 </script>
 

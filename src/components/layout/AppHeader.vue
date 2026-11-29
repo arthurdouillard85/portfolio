@@ -6,7 +6,6 @@ import BaseButton from '@/components/ui/BaseButton.vue'
 import { CONTACT_EMAIL } from '@/config'
 import { useLocale } from '@/composables/useLocale'
 import type { PageKey } from '@/router/pages'
-import LanguageSwitcher from './LanguageSwitcher.vue'
 
 const { t } = useI18n()
 const { path } = useLocale()
@@ -77,12 +76,9 @@ function isActive(page: PageKey): boolean {
             </li>
           </ul>
         </nav>
-        <div class="flex flex-wrap items-center gap-4">
-          <LanguageSwitcher />
-          <BaseButton variant="dark" size="sm" :href="`mailto:${CONTACT_EMAIL}`">
-            {{ t('common.contactMe') }}
-          </BaseButton>
-        </div>
+        <BaseButton variant="dark" size="sm" :href="`mailto:${CONTACT_EMAIL}`">
+          {{ t('common.contactMe') }}
+        </BaseButton>
       </div>
     </div>
   </header>

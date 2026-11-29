@@ -1,4 +1,4 @@
-// Minimal static server for dist/ that mimics Vercel: cleanUrls, "/" -> "/fr", 404.html.
+// Minimal static server for dist/ that mimics Vercel: cleanUrls, 404.html.
 // Usage: node scripts/serve-dist.mjs [port]
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, statSync } from 'node:fs'
@@ -27,11 +27,7 @@ export function resolveFile(urlPath) {
 
 createServer((req, res) => {
   const url = req.url ?? '/'
-  if (url === '/' || url === '') {
-    res.writeHead(307, { Location: '/fr' }).end()
-    return
-  }
-  const file = resolveFile(url)
+  const file = resolveFile(url === '/' || url === '' ? '/index.html' : url)
   if (!file) {
     res.writeHead(404, { 'Content-Type': types['.html'] }).end(readFileSync(join(root, '404.html')))
     return

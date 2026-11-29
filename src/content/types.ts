@@ -1,3 +1,4 @@
+import type { Locale } from '@/i18n/locales'
 import type { PageKey } from '@/router/pages'
 
 export interface FeatureGroup {
@@ -32,7 +33,7 @@ export interface Project {
   demoUrl?: string
   /** Card visual (4:3 webp). */
   cover?: string
-  copy: Record<'fr' | 'en', ProjectCopy>
+  copy: Record<Locale, ProjectCopy>
 }
 
 export interface TitledText {

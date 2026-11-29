@@ -13,55 +13,6 @@ export const PROJECTS: Project[] = [
     demoUrl: 'https://letempsdunjeu.fr',
     cover: '/images/projects/ltdj-catalogue.webp',
     copy: {
-      fr: {
-        summary:
-          "Application de location de jeux en bois : une vitrine avec catalogue et commande pour les clients, et un portail d'administration pour l'entreprise.",
-        context: [
-          'Le Temps d’un Jeu loue des jeux en bois. Son stock grossissait et devenait difficile à suivre.',
-          'Le site WordPress donnait une image peu professionnelle, et le catalogue se résumait à un diaporama.',
-          'La gestion des factures prenait du temps et restait pénible.',
-        ],
-        solution: [
-          'J’ai conçu et développé une application complète, pensée pour professionnaliser l’entreprise et gagner la confiance de ses clients.',
-          'Côté public, une vitrine professionnelle présente le catalogue et permet de passer commande. Côté entreprise, un portail d’administration centralise la gestion au quotidien.',
-        ],
-        users:
-          'Deux types d’utilisateurs : l’entreprise, qui administre l’application, et ses propres clients, qui consultent le catalogue et commandent.',
-        features: [
-          {
-            title: 'Vitrine publique',
-            items: ['Catalogue des jeux', 'Commande en ligne'],
-          },
-          {
-            title: 'Portail d’administration',
-            items: [
-              'Gestion des commandes',
-              'Gestion des stocks',
-              'Génération des devis et des factures',
-              'Gestion des notifications',
-            ],
-          },
-        ],
-        challenge: [
-          'Mettre en place une architecture qui respecte la clean architecture et les principes du clean code, pour que l’application reste simple à faire évoluer.',
-          'Mener seul un projet complet, de la conception à la mise en production.',
-        ],
-        status: 'En production, version 1.',
-        screenshots: [
-          {
-            caption: 'Tunnel de réservation : sélection des jeux, formule et total',
-            src: '/images/projects/ltdj-reservation.webp',
-          },
-          {
-            caption: 'Catalogue des jeux avec filtres',
-            src: '/images/projects/ltdj-catalogue.webp',
-          },
-          {
-            caption: 'Portail artisan : tableau de bord',
-            src: '/images/projects/ltdj-dashboard.webp',
-          },
-        ],
-      },
       en: {
         summary:
           'Wooden game rental application: a storefront with a catalogue and ordering for customers, and an administration portal for the business.',
@@ -122,45 +73,6 @@ export const PROJECTS: Project[] = [
     stack: ['Spring Boot', 'Flutter'],
     cover: '/images/projects/spinach-overview.webp',
     copy: {
-      fr: {
-        summary:
-          'Outil personnel pour visualiser et gérer ses dépenses, et les catégoriser simplement.',
-        context: [
-          'Je voulais un moyen simple de visualiser et de gérer mes dépenses, et de les classer par catégorie sans effort.',
-        ],
-        solution: [
-          'Spinach est une application que j’ai développée pour mon propre usage. Un back-end Spring Boot récupère les dépenses et les transforme en données exploitables, une application Flutter les affiche.',
-        ],
-        features: [
-          {
-            title: 'Fonctionnalités',
-            items: [
-              'Visualiser ses abonnements',
-              'Trier ses dépenses en un clic',
-              'Visualiser ses dépenses par catégorie',
-            ],
-          },
-        ],
-        challenge: [
-          'Récupérer les dépenses et les transformer en entités de l’application, pour pouvoir ensuite les trier et les catégoriser.',
-        ],
-        status:
-          'Prototype personnel, déployé chez moi. Ce n’est ni un projet client ni un produit en production.',
-        screenshots: [
-          {
-            caption: 'Vue du mois : dépenses par catégorie et règle 50/30/20',
-            src: '/images/projects/spinach-overview.webp',
-          },
-          {
-            caption: 'Tri d’une dépense : Besoins, Épargne ou Envies',
-            src: '/images/projects/spinach-sort.webp',
-          },
-          {
-            caption: 'Abonnements du mois et calendrier des prélèvements',
-            src: '/images/projects/spinach-subscriptions.webp',
-          },
-        ],
-      },
       en: {
         summary: 'Personal tool to view and manage expenses, and categorise them simply.',
         context: [

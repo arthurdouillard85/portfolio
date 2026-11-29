@@ -15,10 +15,10 @@ import { useSeo } from '@/composables/useSeo'
 import { buildJsonLd } from '@/seo/jsonLd'
 
 const { t } = useI18n()
-const { locale, path } = useLocale()
+const { path } = useLocale()
 const content = usePageContent()
 
-useSeo('home', { jsonLd: buildJsonLd(locale.value) })
+useSeo('home', { jsonLd: buildJsonLd() })
 </script>
 
 <template>

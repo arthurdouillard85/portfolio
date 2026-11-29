@@ -7,7 +7,6 @@ import './styles/main.css'
 import { ViteSSG } from 'vite-ssg'
 import App from './App.vue'
 import { setupI18n } from './i18n'
-import { localeFromPath } from './i18n/locales'
 import { routes } from './router/routes'
 
 export const createApp = ViteSSG(
@@ -20,12 +19,8 @@ export const createApp = ViteSSG(
       return { top: 0 }
     },
   },
-  ({ app, router }) => {
+  ({ app }) => {
     const i18n = setupI18n()
     app.use(i18n)
-
-    router.beforeEach((to) => {
-      i18n.global.locale.value = to.meta.locale ?? localeFromPath(to.path)
-    })
   },
 )

@@ -1,6 +1,5 @@
-import type { Messages } from './fr'
-
-const en: Messages = {
+// Note: vue-i18n reserves the characters { } @ $ |, so emails and URLs are kept out of messages.
+const en = {
   meta: {
     siteName: 'Arthur Douillard',
     home: {
@@ -52,7 +51,6 @@ const en: Messages = {
     mainNav: 'Main navigation',
     footerNav: 'Footer navigation',
     menu: 'Menu',
-    language: 'Language',
     newTab: '(new tab)',
   },
   nav: {
@@ -173,3 +171,4 @@ const en: Messages = {
 }
 
 export default en
+export type Messages = typeof en
