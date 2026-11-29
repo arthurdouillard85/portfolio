@@ -12,6 +12,7 @@ export function buildJsonLd(locale: Locale) {
         ? 'Développeur Java / Spring Boot & Vue'
         : 'Java / Spring Boot & Vue developer',
     url: SITE_URL,
+    image: `${SITE_URL}/images/arthur-douillard.webp`,
     email: `mailto:${CONTACT_EMAIL}`,
     sameAs: Object.values(SOCIAL_LINKS),
     knowsAbout: ['Java', 'Spring Boot', 'Vue.js', 'Clean architecture', 'Hexagonal architecture'],

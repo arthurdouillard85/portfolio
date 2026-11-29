@@ -129,7 +129,7 @@ const fr = {
   about: {
     title: 'À propos',
     intro: 'Arthur Douillard, développeur Java / Spring Boot & Vue.',
-    photo: 'Photo à venir : portrait d’Arthur Douillard',
+    photo: 'Portrait d’Arthur Douillard',
     careerTitle: 'Parcours',
     skillsTitle: 'Compétences',
     workflowTitle: 'Ma façon de travailler',

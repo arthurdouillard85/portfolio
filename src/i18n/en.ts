@@ -130,7 +130,7 @@ const en: Messages = {
   about: {
     title: 'About',
     intro: 'Arthur Douillard, Java / Spring Boot & Vue developer.',
-    photo: 'Photo coming soon: portrait of Arthur Douillard',
+    photo: 'Portrait of Arthur Douillard',
     careerTitle: 'Background',
     skillsTitle: 'Skills',
     workflowTitle: 'How I work',

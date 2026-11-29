@@ -18,11 +18,14 @@ useSeo('about')
     <PageHeader :title="t('about.title')" :intro="t('about.intro')" />
 
     <div class="mx-auto grid w-full max-w-page gap-12 px-6 lg:grid-cols-12 lg:gap-6">
-      <!-- TODO: remplacer par la photo (webp) : <ImagePlaceholder src="/images/arthur.webp" alt="…" /> -->
       <ImagePlaceholder
+        src="/images/arthur-douillard.webp"
+        :alt="t('about.photo')"
         :caption="t('about.photo')"
-        :width="600"
-        :height="750"
+        :width="800"
+        :height="1000"
+        :show-caption="false"
+        eager
         class="max-w-sm lg:col-span-4"
       />
 

@@ -2,9 +2,7 @@
 
 - [ ] **Accord du client Le Temps d'un Jeu** pour publier l'étude de cas, le nom et le lien
       (voir `src/content/projects.ts`). Sans accord : retirer le projet de `PROJECTS`.
-- [ ] **Photo** pour la page À propos : fichier webp (environ 600 × 750 px) dans
-      `public/images/`, puis passer `src` et `alt` au `ImagePlaceholder` de
-      `src/pages/AboutPage.vue`.
+- [x] **Photo** pour la page À propos : `public/images/arthur-douillard.webp` (800 × 1000).
 - [ ] **Captures d'écran** des projets (webp, environ 1200 × 750 px) : 3 pour Le Temps d'un Jeu,
       2 pour Spinach. Légendes dans `src/content/projects.ts` (`screenshots`) ; remplacer les
       placeholders dans `src/pages/CaseStudyPage.vue` en passant `src` et `alt`.
