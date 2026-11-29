@@ -5,9 +5,7 @@
 - [x] **Photo** pour la page À propos : `public/images/arthur-douillard.webp` (800 × 1000).
 - [x] **Captures d'écran Le Temps d'un Jeu** : `public/images/projects/ltdj-*.webp` (1200 × 900).
       À retirer si le client refuse la publication.
-- [ ] **Captures d'écran Spinach** (webp, 1200 × 900 px, 4:3) : 2 à placer dans
-      `public/images/projects/`, puis ajouter `src` aux entrées `screenshots` de Spinach dans
-      `src/content/projects.ts`.
+- [x] **Captures d'écran Spinach** : `public/images/projects/spinach-*.webp` (1200 × 900).
 - [ ] **Image Open Graph** définitive (1200 × 630 px, PNG ou JPG) dans `public/og-image.png`.
       L'actuelle est un placeholder géométrique généré par `scripts/generate-images.mjs`.
 - [ ] **Variables Umami** à définir dans Vercel : `VITE_UMAMI_URL` (URL complète du script,

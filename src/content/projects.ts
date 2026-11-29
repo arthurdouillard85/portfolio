@@ -120,6 +120,7 @@ export const PROJECTS: Project[] = [
     kind: 'personal',
     status: 'prototype',
     stack: ['Spring Boot', 'Flutter'],
+    cover: '/images/projects/spinach-overview.webp',
     copy: {
       fr: {
         summary:
@@ -146,8 +147,18 @@ export const PROJECTS: Project[] = [
         status:
           'Prototype personnel, déployé chez moi. Ce n’est ni un projet client ni un produit en production.',
         screenshots: [
-          { caption: 'Capture à venir : vue des abonnements' },
-          { caption: 'Capture à venir : dépenses triées par catégorie' },
+          {
+            caption: 'Vue du mois : dépenses par catégorie et règle 50/30/20',
+            src: '/images/projects/spinach-overview.webp',
+          },
+          {
+            caption: 'Tri d’une dépense : Besoins, Épargne ou Envies',
+            src: '/images/projects/spinach-sort.webp',
+          },
+          {
+            caption: 'Abonnements du mois et calendrier des prélèvements',
+            src: '/images/projects/spinach-subscriptions.webp',
+          },
         ],
       },
       en: {
@@ -174,8 +185,18 @@ export const PROJECTS: Project[] = [
         status:
           'Personal prototype, self-hosted at home. It is neither a client project nor a product in production.',
         screenshots: [
-          { caption: 'Screenshot coming soon: subscriptions view' },
-          { caption: 'Screenshot coming soon: expenses sorted by category' },
+          {
+            caption: 'Monthly view: spending by category and the 50/30/20 rule',
+            src: '/images/projects/spinach-overview.webp',
+          },
+          {
+            caption: 'Sorting an expense: needs, savings or wants',
+            src: '/images/projects/spinach-sort.webp',
+          },
+          {
+            caption: 'Monthly subscriptions and direct-debit calendar',
+            src: '/images/projects/spinach-subscriptions.webp',
+          },
         ],
       },
     },
