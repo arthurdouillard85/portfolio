@@ -5,7 +5,15 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [{ "source": "/", "destination": "/fr", "permanent": false }],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.arthurdouillard.eu" }],
+      "destination": "https://arthurdouillard.eu/:path*",
+      "permanent": true
+    },
+    { "source": "/", "destination": "/fr", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
