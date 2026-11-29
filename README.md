@@ -81,5 +81,5 @@ build (voir `.env.example`) :
 
 ## Avant la mise en ligne
 
-Voir [TODO.md](TODO.md) : captures, accord client, image Open Graph, variables Umami,
+Voir [TODO.md](TODO.md) : accord client, variables Umami,
 vérification de l'adresse de l'hébergeur.

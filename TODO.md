@@ -6,8 +6,7 @@
 - [x] **Captures d'écran Le Temps d'un Jeu** : `public/images/projects/ltdj-*.webp` (1200 × 900).
       À retirer si le client refuse la publication.
 - [x] **Captures d'écran Spinach** : `public/images/projects/spinach-*.webp` (1200 × 900).
-- [ ] **Image Open Graph** définitive (1200 × 630 px, PNG ou JPG) dans `public/og-image.png`.
-      L'actuelle est un placeholder géométrique généré par `scripts/generate-images.mjs`.
+- [x] **Image Open Graph** : `public/og-image.png` (1200 × 630, nom, métier et photo).
 - [ ] **Variables Umami** à définir dans Vercel : `VITE_UMAMI_URL` (URL complète du script,
       par exemple `https://stats.example.com/script.js`) et `VITE_UMAMI_WEBSITE_ID`. Sans elles,
       aucun script de statistiques n'est chargé.

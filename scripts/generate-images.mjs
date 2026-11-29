@@ -1,4 +1,4 @@
-// Generates the placeholder Open Graph image and the apple-touch icon as PNG,
+// Generates the apple-touch icon as PNG (public/og-image.png is the final, hand-made image),
 // using the Portfolio design system palette. Run with: node scripts/generate-images.mjs
 import { writeFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
@@ -58,30 +58,6 @@ function png(width, height, paint) {
 
 const dist = (x, y, cx, cy) => Math.hypot(x - cx, y - cy)
 
-const inPill = (x, y, x0, y0, w, h) => {
-  const r = h / 2
-  if (y < y0 || y > y0 + h || x < x0 || x > x0 + w) return false
-  if (x < x0 + r) return dist(x, y, x0 + r, y0 + r) <= r
-  if (x > x0 + w - r) return dist(x, y, x0 + w - r, y0 + r) <= r
-  return true
-}
-
-// 1200x630 Open Graph placeholder: white page, title and lead blocks, accent CTA pill.
-writeFileSync(
-  'public/og-image.png',
-  png(1200, 630, (x, y) => {
-    if (x >= 112 && x <= 200 && y >= 150 && y <= 162) return C.muted // overline
-    if (x >= 112 && x <= 760 && y >= 200 && y <= 270) return C.text // title
-    if (x >= 112 && x <= 640 && y >= 300 && y <= 330) return C.text2 // subtitle
-    if (x >= 112 && x <= 900 && y >= 370 && y <= 382) return C.border // lead
-    if (x >= 112 && x <= 820 && y >= 400 && y <= 412) return C.border
-    if (inPill(x, y, 112, 460, 220, 56)) return C.accent // CTA
-    if (inPill(x, y, 352, 460, 220, 56)) return inPill(x, y, 354, 462, 216, 52) ? C.white : C.border
-    if (y >= 590) return C.surface
-    return C.white
-  }),
-)
-
 // 180x180 apple-touch icon: dark square with a white bar and an accent dot.
 writeFileSync(
   'public/apple-touch-icon.png',
@@ -92,4 +68,4 @@ writeFileSync(
   }),
 )
 
-console.log('Generated public/og-image.png and public/apple-touch-icon.png')
+console.log('Generated public/apple-touch-icon.png')
