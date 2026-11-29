@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { RouterLink } from 'vue-router'
 import CtaBlock from '@/components/sections/CtaBlock.vue'
 import ProjectCard from '@/components/sections/ProjectCard.vue'
+import ArrowLink from '@/components/ui/ArrowLink.vue'
+import BaseBadge from '@/components/ui/BaseBadge.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
-import BaseCard from '@/components/ui/BaseCard.vue'
-import DecorShapes from '@/components/ui/DecorShapes.vue'
+import InfoPanel from '@/components/ui/InfoPanel.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import { CONTACT_EMAIL } from '@/config'
 import { PROJECTS } from '@/content/projects'
@@ -22,88 +22,83 @@ useSeo('home', { jsonLd: buildJsonLd(locale.value) })
 </script>
 
 <template>
-  <div class="flex flex-col gap-12 md:gap-16">
+  <div class="flex flex-col gap-24 lg:gap-32">
     <!-- Hero -->
     <section
       aria-labelledby="hero-title"
-      class="mx-auto grid w-full max-w-page items-center gap-8 px-6 pt-12 md:grid-cols-2 md:pt-16"
+      class="mx-auto flex w-full max-w-page flex-col gap-8 px-6 pt-16 lg:pt-32"
     >
-      <div class="flex flex-col gap-6">
-        <p class="text-label text-olive uppercase">
-          {{ t('hero.eyebrow') }} · {{ t('common.zone') }}
-        </p>
-        <h1 id="hero-title" class="flex flex-col gap-2">
-          <span class="text-display-lg md:text-display-xl">Arthur Douillard</span>
-          <span class="text-subheading text-orange-deep md:text-heading">{{
-            t('hero.title')
-          }}</span>
-        </h1>
-        <p class="max-w-prose text-ink-muted">{{ t('hero.value') }}</p>
-        <div class="flex flex-wrap gap-4">
-          <BaseButton variant="primary" :href="`mailto:${CONTACT_EMAIL}`">
-            {{ t('common.contactMe') }}
-          </BaseButton>
-          <BaseButton :to="path('projects')">{{ t('common.seeProjects') }}</BaseButton>
-        </div>
-        <p class="text-body-sm text-ink-muted">{{ t('common.availability') }}</p>
+      <p class="text-overline text-text-muted uppercase">
+        {{ t('hero.eyebrow') }} · {{ t('common.zone') }}
+      </p>
+      <h1 id="hero-title" class="flex flex-col gap-4">
+        <span
+          class="text-[2.75rem] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-h1 lg:text-display"
+        >
+          Arthur Douillard
+        </span>
+        <span class="text-h3 text-text-2 sm:text-h2 sm:font-medium">{{ t('hero.title') }}</span>
+      </h1>
+      <p class="max-w-prose text-lead text-text-2">{{ t('hero.value') }}</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <BaseButton variant="accent" :href="`mailto:${CONTACT_EMAIL}`">
+          {{ t('common.contactMe') }}
+        </BaseButton>
+        <BaseButton :to="path('projects')">{{ t('common.seeProjects') }}</BaseButton>
       </div>
-      <div class="hidden md:block">
-        <DecorShapes />
-      </div>
+      <BaseBadge tone="success" class="self-start">{{ t('common.availableTag') }}</BaseBadge>
     </section>
 
     <!-- Projects preview -->
     <section
       aria-labelledby="projects-title"
-      class="mx-auto flex w-full max-w-page flex-col gap-6 px-6"
+      class="mx-auto flex w-full max-w-page flex-col gap-12 px-6"
     >
-      <SectionHeading id="projects-title" :title="t('home.projectsTitle')">
-        <p class="text-ink-muted">{{ t('home.projectsIntro') }}</p>
-      </SectionHeading>
-      <div class="grid gap-6 md:grid-cols-2">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeading
+          id="projects-title"
+          :title="t('home.projectsTitle')"
+          :intro="t('home.projectsIntro')"
+        />
+        <ArrowLink :to="path('projects')">{{ t('home.allProjects') }}</ArrowLink>
+      </div>
+      <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2">
         <ProjectCard v-for="project in PROJECTS" :key="project.id" :project="project" />
       </div>
-      <RouterLink :to="path('projects')" class="self-start font-medium text-orange-deep underline">
-        {{ t('home.allProjects') }}
-      </RouterLink>
     </section>
 
     <!-- Services preview -->
-    <section aria-labelledby="services-title" class="bg-surface-200 py-12">
-      <div class="mx-auto flex max-w-page flex-col gap-6 px-6">
-        <div class="flex flex-col gap-2">
-          <h2 id="services-title" class="text-heading">{{ t('home.servicesTitle') }}</h2>
-          <p class="text-ink-muted">{{ t('home.servicesIntro') }}</p>
-        </div>
-        <ul class="grid gap-6 md:grid-cols-3">
-          <li v-for="item in content.services.items" :key="item.title">
-            <BaseCard as="div" class="h-full">
-              <h3 class="mb-2 text-subheading">{{ item.title }}</h3>
-              <p class="text-ink-muted">{{ item.text }}</p>
-            </BaseCard>
-          </li>
-        </ul>
-        <RouterLink :to="path('services')" class="self-start font-medium text-ink underline">
-          {{ t('home.allServices') }}
-        </RouterLink>
+    <section
+      aria-labelledby="services-title"
+      class="mx-auto flex w-full max-w-page flex-col gap-12 px-6"
+    >
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeading
+          id="services-title"
+          :title="t('home.servicesTitle')"
+          :intro="t('home.servicesIntro')"
+        />
+        <ArrowLink :to="path('services')">{{ t('home.allServices') }}</ArrowLink>
       </div>
+      <ul class="grid gap-6 lg:grid-cols-3">
+        <li v-for="item in content.services.items" :key="item.title">
+          <InfoPanel class="flex h-full flex-col gap-2">
+            <h3 class="text-h3">{{ item.title }}</h3>
+            <p class="text-ui text-text-2">{{ item.text }}</p>
+          </InfoPanel>
+        </li>
+      </ul>
     </section>
 
     <!-- About short -->
     <section
       aria-labelledby="about-title"
-      class="mx-auto grid w-full max-w-page items-center gap-6 px-6 md:grid-cols-[auto_1fr]"
+      class="mx-auto grid w-full max-w-page gap-6 px-6 lg:grid-cols-12"
     >
-      <svg aria-hidden="true" viewBox="0 0 120 120" class="hidden size-28 md:block">
-        <path class="fill-orange" d="M0 120 V60 A60 60 0 0 1 120 60 V120 Z" />
-        <circle class="fill-olive" cx="60" cy="60" r="22" />
-      </svg>
-      <div class="flex max-w-prose flex-col gap-4">
-        <h2 id="about-title" class="text-heading">{{ t('home.aboutTitle') }}</h2>
-        <p>{{ t('home.aboutText') }}</p>
-        <RouterLink :to="path('about')" class="self-start font-medium text-orange-deep underline">
-          {{ t('home.aboutLink') }}
-        </RouterLink>
+      <h2 id="about-title" class="text-h2 lg:col-span-4">{{ t('home.aboutTitle') }}</h2>
+      <div class="flex flex-col gap-6 lg:col-span-8">
+        <p class="text-lead text-text-2">{{ t('home.aboutText') }}</p>
+        <ArrowLink :to="path('about')">{{ t('home.aboutLink') }}</ArrowLink>
       </div>
     </section>
 

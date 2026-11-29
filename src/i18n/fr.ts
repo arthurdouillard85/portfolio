@@ -62,16 +62,13 @@ const fr = {
     contact: 'Contact',
     legal: 'Mentions légales',
   },
-  theme: {
-    light: 'Mode clair',
-    dark: 'Mode sombre',
-  },
   common: {
     availability: 'Disponible les soirs et week-ends, réponse sous 2 jours.',
     zone: 'À distance ou près de Nantes.',
     contactMe: 'Me contacter',
     writeMe: 'M’écrire',
     seeProjects: 'Voir les projets',
+    availableTag: 'Disponible soirs et week-ends',
   },
   hero: {
     eyebrow: 'Développeur indépendant',
@@ -100,6 +97,8 @@ const fr = {
     kind: { client: 'Projet client', personal: 'Projet personnel' },
     status: { production: 'En production', prototype: 'Prototype' },
     readCase: 'Lire l’étude de cas',
+    caseStudy: 'Étude de cas',
+    visual: 'Visuel du projet à venir',
     back: 'Retour aux projets',
     sections: {
       context: 'Contexte et problème',

@@ -63,16 +63,13 @@ const en: Messages = {
     contact: 'Contact',
     legal: 'Legal notice',
   },
-  theme: {
-    light: 'Light mode',
-    dark: 'Dark mode',
-  },
   common: {
     availability: 'Available evenings and weekends, reply within 2 days.',
     zone: 'Remote or near Nantes, France.',
     contactMe: 'Contact me',
     writeMe: 'Write to me',
     seeProjects: 'See the projects',
+    availableTag: 'Available evenings and weekends',
   },
   hero: {
     eyebrow: 'Independent developer',
@@ -101,6 +98,8 @@ const en: Messages = {
     kind: { client: 'Client project', personal: 'Personal project' },
     status: { production: 'In production', prototype: 'Prototype' },
     readCase: 'Read the case study',
+    caseStudy: 'Case study',
+    visual: 'Project visual coming soon',
     back: 'Back to projects',
     sections: {
       context: 'Context and problem',

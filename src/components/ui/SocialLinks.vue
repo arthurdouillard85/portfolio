@@ -12,21 +12,23 @@ const links = [
 </script>
 
 <template>
-  <ul class="flex flex-col gap-2">
+  <ul class="flex flex-col gap-3">
     <li v-for="link in links" :key="link.label">
       <a
         :href="link.href"
         target="_blank"
         rel="noopener noreferrer me"
-        class="inline-flex items-center gap-2 text-body-sm font-medium hover:underline"
+        class="inline-flex items-center gap-2 text-ui text-text-2 underline-offset-4 hover:text-text hover:underline"
       >
         {{ link.label }}
         <svg
           aria-hidden="true"
-          viewBox="0 0 16 16"
-          class="size-3 fill-none stroke-current stroke-2"
+          viewBox="0 0 24 24"
+          class="size-4 fill-none stroke-current stroke-2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
         >
-          <path d="M5 3 H13 V11 M13 3 L3 13" />
+          <path d="M7 17L17 7M8 7h9v9" />
         </svg>
         <span class="sr-only">{{ t('a11y.newTab') }}</span>
       </a>

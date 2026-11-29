@@ -7,7 +7,7 @@ const { t } = useI18n()
 <template>
   <a
     href="#main"
-    class="sr-only rounded-pill border-2 border-ink bg-surface-raised px-6 py-3 font-medium focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
+    class="sr-only rounded-full bg-text px-6 py-3 text-ui font-medium text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
   >
     {{ t('a11y.skip') }}
   </a>

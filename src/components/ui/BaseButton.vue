@@ -2,27 +2,36 @@
 import { computed } from 'vue'
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
 
-/** Mid-Century `mc-btn`: flat pill, 2px ink outline, no shadow. */
+/**
+ * Pill button, 48 px high.
+ * accent: main call to action (use sparingly) · dark: strong secondary · outline: secondary.
+ */
 const props = withDefaults(
   defineProps<{
-    variant?: 'primary' | 'secondary' | 'neutral'
+    variant?: 'accent' | 'dark' | 'outline'
+    size?: 'md' | 'sm'
     to?: RouteLocationRaw
     href?: string
     external?: boolean
   }>(),
-  { variant: 'neutral', to: undefined, href: undefined, external: false },
+  { variant: 'outline', size: 'md', to: undefined, href: undefined, external: false },
 )
 
 const variants = {
-  primary: 'bg-orange-deep text-on-orange',
-  secondary: 'bg-olive text-on-olive',
-  neutral: 'bg-surface-raised text-ink',
+  accent: 'bg-accent text-white hover:bg-accent-hover',
+  dark: 'bg-text text-white hover:bg-text-2',
+  outline: 'border border-border-strong bg-bg text-text hover:bg-surface',
+} as const
+
+const sizes = {
+  md: 'h-12 px-6 text-ui',
+  sm: 'h-11 px-5 text-small',
 } as const
 
 const classes = computed(() => [
-  'inline-flex items-center justify-center gap-2 rounded-pill border-2 border-ink px-6 py-3',
-  'text-body font-medium underline-offset-3 hover:underline motion-safe:active:translate-y-0.5',
+  'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-colors',
   variants[props.variant],
+  sizes[props.size],
 ])
 </script>
 

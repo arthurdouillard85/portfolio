@@ -23,15 +23,17 @@ const links = computed(() =>
 
 <template>
   <nav :aria-label="t('a11y.language')">
-    <ul class="flex items-center gap-1 rounded-pill border-2 border-ink bg-surface-raised p-1">
+    <ul class="flex h-11 items-center gap-1 rounded-full border border-border-strong p-1">
       <li v-for="link in links" :key="link.locale">
         <RouterLink
           :to="link.to"
           :hreflang="link.locale"
           :lang="link.locale"
           :aria-current="link.current ? 'true' : undefined"
-          class="block rounded-pill px-3 py-1 text-body-sm font-medium uppercase"
-          :class="link.current ? 'bg-olive text-on-olive' : 'text-ink hover:underline'"
+          class="flex h-8 items-center rounded-full px-3 text-small uppercase transition-colors"
+          :class="
+            link.current ? 'bg-surface font-semibold text-text' : 'text-text-2 hover:text-text'
+          "
         >
           <span aria-hidden="true">{{ link.locale }}</span>
           <span class="sr-only">{{ labels[link.locale] }}</span>

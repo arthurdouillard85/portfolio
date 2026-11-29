@@ -6,7 +6,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <p class="text-subheading">
+  <p class="text-h3">
     {{ SHOW_RATE ? t('services.rate', { rate: DAILY_RATE_EUR }) : t('services.onQuote') }}
   </p>
 </template>

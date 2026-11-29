@@ -11,11 +11,11 @@ useSeo('projects')
 </script>
 
 <template>
-  <div class="flex flex-col gap-12">
+  <div class="flex flex-col gap-16 lg:gap-24">
     <PageHeader :title="t('projects.title')" :intro="t('projects.intro')" />
-    <ul class="mx-auto grid w-full max-w-page gap-6 px-6 md:grid-cols-2">
-      <li v-for="project in PROJECTS" :key="project.id" class="flex">
-        <ProjectCard :project="project" heading-level="h2" class="w-full" />
+    <ul class="mx-auto grid w-full max-w-page gap-x-6 gap-y-12 px-6 sm:grid-cols-2">
+      <li v-for="project in PROJECTS" :key="project.id">
+        <ProjectCard :project="project" heading-level="h2" />
       </li>
     </ul>
     <CtaBlock />

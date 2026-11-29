@@ -25,11 +25,11 @@ npm run format       # Prettier
 ```
 src/
   config.ts            CONTACT_EMAIL, SHOW_RATE, tarif, liens, mentions légales
-  styles/main.css      tokens du design system Mid-Century traduits en @theme Tailwind
+  styles/main.css      tokens du design system Portfolio traduits en @theme Tailwind
   i18n/                textes d'interface FR et EN (en.ts est typé sur fr.ts)
   content/             contenu structuré : études de cas, services, à propos
   router/pages.ts      slugs FR/EN de chaque page (routes, sélecteur de langue, sitemap)
-  components/ui/       BaseButton, BaseCard, BaseBadge, ThemeToggle, ImagePlaceholder…
+  components/ui/       BaseButton, ArrowLink, BaseBadge, InfoPanel, ImagePlaceholder…
   pages/               une vue par page
   seo/                 JSON-LD (Person + ProfessionalService) et sitemap
 scripts/               génération des images placeholder, serveur local, test des routes
@@ -38,8 +38,8 @@ scripts/               génération des images placeholder, serveur local, test 
 - **Tarif** : `SHOW_RATE` dans `src/config.ts`. `true` affiche « TJM : 250 € », `false`
   affiche « Sur devis ».
 - **E-mail** : une seule constante, `CONTACT_EMAIL`.
-- **Design system** : seules les trois teintes Mid-Century existent dans Tailwind (la palette
-  par défaut est retirée). Le thème sombre est piloté par `data-theme="dark"` sur `<html>`.
+- **Design system** : « Portfolio » (Claude Design). Seuls ses neutres, son accent bleu et ses couleurs d'état existent dans Tailwind (la palette
+  par défaut est retirée). Le design system ne prévoit que le mode clair.
 
 ## Statistiques (Umami)
 

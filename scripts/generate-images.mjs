@@ -1,15 +1,16 @@
 // Generates the placeholder Open Graph image and the apple-touch icon as PNG,
-// using the Mid-Century shapes. Run with: node scripts/generate-images.mjs
+// using the Portfolio design system palette. Run with: node scripts/generate-images.mjs
 import { writeFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
 
 const C = {
-  beige: [0xf2, 0xe8, 0xd5],
-  olive: [0x5f, 0x6b, 0x2a],
-  oliveDeep: [0x46, 0x50, 0x1c],
-  orange: [0xd4, 0x64, 0x2a],
-  tint: [0xf3, 0xc9, 0xa5],
-  ink: [0x2b, 0x26, 0x1a],
+  white: [0xff, 0xff, 0xff],
+  surface: [0xf7, 0xf7, 0xf5],
+  border: [0xe8, 0xe8, 0xe4],
+  text: [0x11, 0x11, 0x11],
+  text2: [0x4a, 0x4a, 0x46],
+  muted: [0x6b, 0x6b, 0x66],
+  accent: [0x1f, 0x4f, 0xe0],
 }
 
 function crc32(buf) {
@@ -57,34 +58,37 @@ function png(width, height, paint) {
 
 const dist = (x, y, cx, cy) => Math.hypot(x - cx, y - cy)
 
-// 1200x630 Open Graph placeholder.
+const inPill = (x, y, x0, y0, w, h) => {
+  const r = h / 2
+  if (y < y0 || y > y0 + h || x < x0 || x > x0 + w) return false
+  if (x < x0 + r) return dist(x, y, x0 + r, y0 + r) <= r
+  if (x > x0 + w - r) return dist(x, y, x0 + w - r, y0 + r) <= r
+  return true
+}
+
+// 1200x630 Open Graph placeholder: white page, title and lead blocks, accent CTA pill.
 writeFileSync(
   'public/og-image.png',
   png(1200, 630, (x, y) => {
-    // Olive slab on the right with concentric beige arcs (bottom-right corner).
-    if (x >= 900) {
-      const d = dist(x, y, 1200, 630)
-      for (const r of [110, 170, 230]) if (Math.abs(d - r) < 8) return C.beige
-      return C.olive
-    }
-    if (dist(x, y, 690, 220) < 180) return C.orange
-    if (x >= 470 && y >= 630 - 220 && dist(x, y, 470, 630) < 220) return C.oliveDeep
-    if (x >= 730 && x <= 880 && (y >= 560 || dist(x, y, 805, 560) < 75) && y <= 630) return C.tint
-    // Ink baseline bars hinting at a title block.
-    if (x >= 80 && x <= 420 && y >= 400 && y <= 440) return C.ink
-    if (x >= 80 && x <= 320 && y >= 470 && y <= 490) return C.olive
-    return C.beige
+    if (x >= 112 && x <= 200 && y >= 150 && y <= 162) return C.muted // overline
+    if (x >= 112 && x <= 760 && y >= 200 && y <= 270) return C.text // title
+    if (x >= 112 && x <= 640 && y >= 300 && y <= 330) return C.text2 // subtitle
+    if (x >= 112 && x <= 900 && y >= 370 && y <= 382) return C.border // lead
+    if (x >= 112 && x <= 820 && y >= 400 && y <= 412) return C.border
+    if (inPill(x, y, 112, 460, 220, 56)) return C.accent // CTA
+    if (inPill(x, y, 352, 460, 220, 56)) return inPill(x, y, 354, 462, 216, 52) ? C.white : C.border
+    if (y >= 590) return C.surface
+    return C.white
   }),
 )
 
-// 180x180 apple-touch icon, same mark as favicon.svg.
+// 180x180 apple-touch icon: dark square with a white bar and an accent dot.
 writeFileSync(
   'public/apple-touch-icon.png',
   png(180, 180, (x, y) => {
-    if (dist(x, y, 68, 68) < 50) return C.orange
-    if (x >= 80 && x <= 170 && y <= 170 && (y >= 125 || dist(x, y, 125, 125) < 45) && y >= 80)
-      return C.olive
-    return C.beige
+    if (x >= 40 && x <= 140 && y >= 74 && y <= 94) return C.white
+    if (dist(x, y, 130, 130) < 10) return C.accent
+    return C.text
   }),
 )
 
