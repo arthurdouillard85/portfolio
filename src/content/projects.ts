@@ -11,6 +11,7 @@ export const PROJECTS: Project[] = [
     status: 'production',
     stack: ['Vue', 'Spring', 'PostgreSQL'],
     demoUrl: 'https://letempsdunjeu.fr',
+    cover: '/images/projects/ltdj-catalogue.webp',
     copy: {
       fr: {
         summary:
@@ -47,9 +48,18 @@ export const PROJECTS: Project[] = [
         ],
         status: 'En production, version 1.',
         screenshots: [
-          'Capture à venir : page d’accueil de la vitrine',
-          'Capture à venir : catalogue des jeux',
-          'Capture à venir : portail d’administration, gestion des commandes',
+          {
+            caption: 'Tunnel de réservation : sélection des jeux, formule et total',
+            src: '/images/projects/ltdj-reservation.webp',
+          },
+          {
+            caption: 'Catalogue des jeux avec filtres',
+            src: '/images/projects/ltdj-catalogue.webp',
+          },
+          {
+            caption: 'Portail artisan : tableau de bord',
+            src: '/images/projects/ltdj-dashboard.webp',
+          },
         ],
       },
       en: {
@@ -87,9 +97,18 @@ export const PROJECTS: Project[] = [
         ],
         status: 'In production, version 1.',
         screenshots: [
-          'Screenshot coming soon: storefront home page',
-          'Screenshot coming soon: game catalogue',
-          'Screenshot coming soon: administration portal, order management',
+          {
+            caption: 'Booking flow: game selection, package and total',
+            src: '/images/projects/ltdj-reservation.webp',
+          },
+          {
+            caption: 'Game catalogue with filters',
+            src: '/images/projects/ltdj-catalogue.webp',
+          },
+          {
+            caption: 'Craftsman portal: dashboard',
+            src: '/images/projects/ltdj-dashboard.webp',
+          },
         ],
       },
     },
@@ -127,8 +146,8 @@ export const PROJECTS: Project[] = [
         status:
           'Prototype personnel, déployé chez moi. Ce n’est ni un projet client ni un produit en production.',
         screenshots: [
-          'Capture à venir : vue des abonnements',
-          'Capture à venir : dépenses triées par catégorie',
+          { caption: 'Capture à venir : vue des abonnements' },
+          { caption: 'Capture à venir : dépenses triées par catégorie' },
         ],
       },
       en: {
@@ -155,8 +174,8 @@ export const PROJECTS: Project[] = [
         status:
           'Personal prototype, self-hosted at home. It is neither a client project nor a product in production.',
         screenshots: [
-          'Screenshot coming soon: subscriptions view',
-          'Screenshot coming soon: expenses sorted by category',
+          { caption: 'Screenshot coming soon: subscriptions view' },
+          { caption: 'Screenshot coming soon: expenses sorted by category' },
         ],
       },
     },

@@ -147,7 +147,13 @@ useSeo(project.value.page)
     >
       <h2 id="screenshots" class="text-h3">{{ t('projects.sections.screenshots') }}</h2>
       <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2">
-        <ImagePlaceholder v-for="caption in copy.screenshots" :key="caption" :caption="caption" />
+        <ImagePlaceholder
+          v-for="shot in copy.screenshots"
+          :key="shot.caption"
+          :src="shot.src"
+          :alt="shot.caption"
+          :caption="shot.caption"
+        />
       </div>
     </section>
 

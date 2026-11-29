@@ -3,9 +3,11 @@
 - [ ] **Accord du client Le Temps d'un Jeu** pour publier l'étude de cas, le nom et le lien
       (voir `src/content/projects.ts`). Sans accord : retirer le projet de `PROJECTS`.
 - [x] **Photo** pour la page À propos : `public/images/arthur-douillard.webp` (800 × 1000).
-- [ ] **Captures d'écran** des projets (webp, environ 1200 × 750 px) : 3 pour Le Temps d'un Jeu,
-      2 pour Spinach. Légendes dans `src/content/projects.ts` (`screenshots`) ; remplacer les
-      placeholders dans `src/pages/CaseStudyPage.vue` en passant `src` et `alt`.
+- [x] **Captures d'écran Le Temps d'un Jeu** : `public/images/projects/ltdj-*.webp` (1200 × 900).
+      À retirer si le client refuse la publication.
+- [ ] **Captures d'écran Spinach** (webp, 1200 × 900 px, 4:3) : 2 à placer dans
+      `public/images/projects/`, puis ajouter `src` aux entrées `screenshots` de Spinach dans
+      `src/content/projects.ts`.
 - [ ] **Image Open Graph** définitive (1200 × 630 px, PNG ou JPG) dans `public/og-image.png`.
       L'actuelle est un placeholder géométrique généré par `scripts/generate-images.mjs`.
 - [ ] **Variables Umami** à définir dans Vercel : `VITE_UMAMI_URL` (URL complète du script,

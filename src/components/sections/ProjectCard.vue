@@ -25,6 +25,7 @@ const meta = computed(() =>
       class="rounded-lg transition-shadow group-hover:shadow-sm [&_img]:motion-safe:group-hover:scale-[1.02]"
     >
       <ImagePlaceholder
+        :src="project.cover"
         :caption="`${project.name} : ${t('projects.visual')}`"
         :label="t('projects.visual')"
         :show-caption="false"

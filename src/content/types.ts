@@ -13,7 +13,13 @@ export interface ProjectCopy {
   features: FeatureGroup[]
   challenge: string[]
   status: string
-  screenshots: string[]
+  screenshots: Screenshot[]
+}
+
+/** A case-study screenshot: 1200 × 900 webp in public/images/projects/, or a placeholder without `src`. */
+export interface Screenshot {
+  caption: string
+  src?: string
 }
 
 export interface Project {
@@ -24,6 +30,8 @@ export interface Project {
   status: 'production' | 'prototype'
   stack: string[]
   demoUrl?: string
+  /** Card visual (4:3 webp). */
+  cover?: string
   copy: Record<'fr' | 'en', ProjectCopy>
 }
 
